@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADL‑QK · Quantum Kernel Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fc;--s:#ffffffcc;--s2:#eceffa;--t:#12152b;--m:#5a6283;--b:#dde1f2;--a:#6d5efc;--a2:#06b6d4;--g:#10a36f;--r:#e5484d;--sh:0 12px 40px #6d5efc22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07080f;--s:#12152acc;--s2:#1a1e38;--t:#eef0ff;--m:#9aa2c8;--b:#252a4d;--sh:0 14px 50px #0009}}
+:root[data-theme="dark"]{--bg:#07080f;--s:#12152acc;--s2:#1a1e38;--t:#eef0ff;--m:#9aa2c8;--b:#252a4d;--sh:0 14px 50px #0009}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{background:var(--bg);color:var(--t);font:15px/1.6 Inter,system-ui,sans-serif;min-height:100%;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(620px 420px at 12% -5%,#6d5efc3d,transparent),radial-gradient(520px 420px at 92% 8%,#06b6d42e,transparent)}
+[hidden]{display:none!important}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(16px);background:var(--s);border-bottom:1px solid var(--b)}
+.bar0{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px;white-space:nowrap;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{color:var(--m);text-decoration:none;padding:7px 13px;border-radius:99px;font-weight:500;font-size:14px;white-space:nowrap;transition:.2s}
+nav a:hover{color:var(--t)}nav a.on{background:linear-gradient(90deg,var(--a),var(--a2));color:#fff}
+.tg{border:1px solid var(--b);background:var(--s2);color:var(--t);border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px}
+main{max-width:1100px;margin:auto;padding:34px 18px 60px}
+section{animation:in .5s both}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.025em;margin-bottom:6px}h3{font-size:16px;margin-bottom:8px}
+.lead{color:var(--m);max-width:660px;font-size:17px}.mut{color:var(--m);font-size:13px}
+.chip{display:inline-block;padding:5px 12px;border:1px solid var(--b);background:var(--s);border-radius:99px;font-size:12px;font-weight:600;color:var(--m)}
+.chip.w{border-color:#f5a52466;color:#c27b0a}
+.card{background:var(--s);border:1px solid var(--b);border-radius:20px;padding:22px;box-shadow:var(--sh);backdrop-filter:blur(10px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:22px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:600 14px Inter,sans-serif;padding:12px 22px;border-radius:12px;color:#fff;background:linear-gradient(90deg,var(--a),var(--a2));box-shadow:0 8px 24px #6d5efc55;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.o{background:var(--s);color:var(--t);border:1px solid var(--b);box-shadow:none}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.pipe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.pipe b{padding:10px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--b);font-size:13px}.pipe i{color:var(--a);font-style:normal}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--s2);border:1px solid var(--b);border-radius:14px;margin:18px 10px 0 0}
+.seg button{border:0;background:none;color:var(--m);font:500 13px Inter,sans-serif;padding:8px 14px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--s);color:var(--t);box-shadow:0 2px 10px #0002}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px}
+.row{display:grid;grid-template-columns:140px 1fr 76px;gap:12px;align-items:center;margin:12px 0;font-size:14px}
+.track{height:14px;border-radius:9px;background:var(--s2);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.track i.c{background:linear-gradient(90deg,#0891b2,var(--a2))}.track i.q{background:linear-gradient(90deg,var(--a),#b06cff)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.sl{margin:14px 0}.sl div{display:flex;justify-content:space-between;font-size:13px;color:var(--m)}
+input[type=range]{width:100%;accent-color:var(--a)}
+.zb{position:relative;height:10px;background:var(--s2);border-radius:6px;margin:5px 0 12px}.zb:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--m)}.zb i{position:absolute;top:0;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));border-radius:6px;transition:.3s}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.tbl th,.tbl td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--b)}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:var(--m);font-weight:500;font-size:12px}
+.sc{overflow-x:auto}.tbd{display:inline-block;padding:2px 9px;border-radius:9px;font-size:12px;font-weight:600}
+.up{background:#10a36f26;color:var(--g)}.dn{background:#e5484d26;color:var(--r)}.eq{background:var(--s2);color:var(--m)}
+.cm{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;max-width:260px}.cm div{padding:20px 6px;text-align:center;border-radius:12px;font-weight:800;font-size:24px}
+.cm small{display:block;font-size:11px;font-weight:500;color:var(--m)}
+svg text{font:600 11px Inter,sans-serif;fill:var(--t)}.w{stroke:var(--m);stroke-width:1.2;opacity:.5}.g{animation:in .5s both}
+footer{text-align:center;color:var(--m);font-size:12px;padding:0 18px 28px}
+@media(max-width:560px){.row{grid-template-columns:96px 1fr 62px}.big{font-size:36px}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.3;z-index:-1;pointer-events:none;animation:fl 16s ease-in-out infinite alternate}@keyframes fl{to{transform:translate(70px,-50px) scale(1.25)}}h1 em{background:linear-gradient(90deg,var(--a),var(--a2),var(--a));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:sh 5s linear infinite}@keyframes sh{to{background-position:200% 0}}.card{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 18px 50px #6d5efc40}.card::after{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#6d5efc26,transparent 60%);opacity:0;transition:.3s;pointer-events:none}.card:hover::after{opacity:1}.rv{opacity:0}.rv.v{opacity:1;animation:rv .7s both}@keyframes rv{from{opacity:0;transform:translateY(24px)}}.btn{position:relative;overflow:hidden}.btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg);animation:sn 3.5s infinite}@keyframes sn{to{left:130%}}.pipe b{animation:pu 3.2s ease-in-out infinite}.pipe b:nth-of-type(2){animation-delay:.5s}.pipe b:nth-of-type(3){animation-delay:1s}.pipe b:nth-of-type(4){animation-delay:1.5s}.pipe b:nth-of-type(5){animation-delay:2s}@keyframes pu{50%{border-color:var(--a2);box-shadow:0 0 18px #06b6d455}}.sig{fill:var(--a2);animation:mv 3.5s linear infinite}@keyframes mv{from{transform:translateX(0)}to{transform:translateX(var(--d))}}#v-home{position:relative}.atom{position:absolute;right:-10px;top:0;width:min(280px,36vw);z-index:-1;opacity:.85;animation:fl2 9s ease-in-out infinite alternate}@keyframes fl2{to{transform:translateY(16px)}}@media(max-width:760px){.atom{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}</style></head><body><canvas id='bg'></canvas><div class='orb' style='width:380px;height:380px;left:-110px;top:30%;background:#6d5efc'></div><div class='orb' style='width:320px;height:320px;right:-90px;bottom:5%;background:#06b6d4;animation-delay:-8s'></div>
+<header><div class="bar0"><span class="logo">ADL‑QK</span>
+<nav><a href="#home">Home</a><a href="#predict">Prediction</a><a href="#compare">Comparison</a><a href="#dashboard">Dashboard</a><a href="#circuit">Circuit</a></nav>
+<button class="tg" id="tg" aria-label="Toggle theme">◐</button></div></header>
+<main>
+
+<section id="v-home"><svg class='atom' viewBox='-110 -110 220 220'><defs><path id='op' d='M95,0A95,34 0 1,1 -95,0A95,34 0 1,1 95,0'/></defs><g fill='none' style='stroke:var(--a)' stroke-width='1.2' opacity='.6'><ellipse rx='95' ry='34'/><ellipse rx='95' ry='34' transform='rotate(60)'/><ellipse rx='95' ry='34' transform='rotate(120)'/></g><circle r='11' style='fill:var(--a)'><animate attributeName='r' values='9;14;9' dur='3s' repeatCount='indefinite'/></circle><g style='fill:var(--a2)'><circle r='5'><animateMotion dur='4s' repeatCount='indefinite'><mpath href='#op'/></animateMotion></circle><g transform='rotate(60)'><circle r='5'><animateMotion dur='5s' repeatCount='indefinite'><mpath href='#op'/></animateMotion></circle></g><g transform='rotate(120)'><circle r='5'><animateMotion dur='6s' repeatCount='indefinite'><mpath href='#op'/></animateMotion></circle></g></g></svg>
+<span class="chip">Quantum machine learning · Research prototype</span>
+<h1>Adaptive‑Depth <em>Quantum Kernel</em> Classifier</h1>
+<p class="lead">ADL‑QK tests a 4‑qubit quantum classifier against classical SVMs on three datasets, with the evaluation limits shown openly next to every number.</p>
+<p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#predict">Try a prediction</a><a class="btn o" href="#compare">Classical vs quantum</a></p>
+<div class="grid">
+<div class="card"><span class="mut">Breast Cancer · best accuracy</span><div class="big"><span class="cnt" data-v="89.47">0</span>%</div><p class="mut">RBF SVM and fixed‑depth QSVM tie on 114 test samples.</p></div>
+<div class="card"><span class="mut">Parkinson’s · best accuracy</span><div class="big"><span class="cnt" data-v="74.36">0</span>%</div><p class="mut">Linear SVM on 39 test samples. Quantum reached 56.41%.</p></div>
+<div class="card"><span class="mut">Cybersecurity · best accuracy</span><div class="big"><span class="cnt" data-v="81.32">0</span>%</div><p class="mut">SVM on 82,332 samples. Quantum used a 200‑sample subset.</p></div></div>
+<div class="card" style="margin-top:16px"><h3>How it works</h3>
+<div class="pipe"><b>Dataset</b><i>→</i><b>4 scaled features</b><i>→</i><b>RY angle encoding</b><i>→</i><b>Quantum circuit</b><i>→</i><b>Evaluation</b></div>
+<p class="mut" style="margin-top:14px">Key finding: the quantum model matches classical on Breast Cancer but does not outperform it on the other datasets. The adaptive‑depth idea is still unverified.</p></div>
+</section>
+
+<section id="v-predict" hidden>
+<h2>Patient Prediction</h2><p class="lead">Enter four tumour measurements and a 4‑qubit circuit predicts the class (Breast Cancer data, Phase 4 corrected model).</p>
+<p style="margin-top:12px"><span class="chip w">Research prototype · not for clinical use</span></p>
+<div class="two">
+<div class="card"><h3>Patient features</h3><div id="sls"></div>
+<p style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="rnd">Typical malignant</button><button class="btn o" id="rst">Typical benign</button></p></div>
+<div class="card" style="text-align:center"><h3>Predicted class</h3>
+<svg viewBox="0 0 200 120" style="width:100%;max-width:300px"><path d="M10 105A90 90 0 0 1 190 105" fill="none" stroke="var(--s2)" stroke-width="16" stroke-linecap="round"/><path id="ga" d="M10 105A90 90 0 0 1 190 105" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 283" style="transition:.5s"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#6d5efc"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+<div class="big" id="pl" style="margin-top:-30px">–</div><p class="mut" id="pp"></p>
+<div style="text-align:left;margin-top:18px"><span class="mut">Qubit readout ⟨Z⟩</span><div id="zs"></div></div></div></div>
+<div class="card" id="hc" hidden style="margin-top:16px"><h3>Saved predictions</h3><p class="mut">Stored in this page’s database and visible to people who can open the page. Use demo values, not real patient data.</p><p style="margin:10px 0"><button class="btn" id="sv">Save this prediction</button> <span class="mut" id="hm"></span></p><div class="sc"><table class="tbl" id="ht"></table></div></div>
+</section>
+
+<section id="v-compare" hidden>
+<h2>Model Comparison</h2><p class="lead">Best classical model against best quantum model, per dataset.</p>
+<div class="seg" id="cd"></div>
+<div class="card" style="margin-top:18px"><h3 id="cv"></h3><div class="sc"><table class="tbl" id="ct"></table></div><p class="mut" id="cn" style="margin-top:12px"></p></div>
+<div class="card" style="margin-top:16px"><h3>All models</h3><div class="sc"><table class="tbl" id="ca"></table></div></div>
+</section>
+
+<section id="v-dashboard" hidden>
+<h2>Performance Dashboard</h2><p class="lead">Accuracy, F1 and ROC‑AUC for every model.</p>
+<div class="seg" id="dm"></div><div class="seg" id="dd"></div>
+<div class="two"><div class="card"><h3 id="dt"></h3><div id="db"></div><p class="mut"><span style="color:var(--a2)">■</span> classical &nbsp; <span style="color:var(--a)">■</span> quantum</p></div>
+<div><div class="card"><h3>ADL‑QK confusion matrix · Breast Cancer</h3><div class="cm">
+<div style="background:#10a36f33">70<small>Benign, correct</small></div><div style="background:#e5484d26">2<small>False alarm</small></div>
+<div style="background:#e5484d3d">11<small>Malignant missed</small></div><div style="background:#10a36f33">31<small>Malignant, correct</small></div></div>
+<p class="mut" style="margin-top:10px">Rows: actual (Benign, Malignant). Columns: predicted. Uses the dataset mapping (1 = Malignant); some result JSONs list these two labels the other way round.</p></div>
+<div class="card" style="margin-top:16px"><h3>Quantum kernel cost</h3><div class="big">404.5 s</div><p class="mut">to build the 455‑sample training kernel, plus 206.5 s for 114 test samples (simulated, CPU).</p></div></div></div>
+</section>
+
+<section id="v-circuit" hidden>
+<h2>Quantum Circuit</h2><p class="lead">4 qubits, RY angle encoding, trainable RY layers and a CNOT chain.</p>
+<div class="card" style="margin-top:20px"><label class="mut">Depth (layers): <b id="dv">2</b></label><input type="range" id="dep" min="1" max="3" value="2"> <label class="mut"><input type="checkbox" id="chain" checked> CNOT chain (ADL‑QK). Untick for the Phase 4 model.</label>
+<div class="sc" style="margin-top:10px"><svg id="cs" height="250"></svg></div>
+<p class="mut"><span style="color:var(--a2)">■</span> Ry(xᵢ) data encoding &nbsp; <span style="color:var(--a)">■</span> Ry(θ) trainable &nbsp; ● ⊕ CNOT chain 0→1→2→3 &nbsp; ⟨Z⟩ readout</p></div>
+<div class="grid"><div class="card"><h3>1 · Encode</h3><p class="mut">Each scaled feature becomes a rotation angle on its own qubit.</p></div>
+<div class="card"><h3>2 · Entangle</h3><p class="mut">CNOTs link neighbouring qubits in a chain (0→1, 1→2, 2→3) so features interact.</p></div>
+<div class="card"><h3>3 · Read out</h3><p class="mut">The ⟨Z⟩ expectation gives the class score. In the QSVM version, state overlaps form the kernel.</p></div></div>
+<p class="mut" style="margin-top:14px">Drawn from the circuits in the Phase 4 and Phase 8 notebooks.</p>
+</section>
+</main>
+<footer>ADL‑QK · Research experiment, not for clinical diagnosis · Numbers come from the project result files.</footer>
+<script>
+const $=s=>document.querySelector(s),V=["home","predict","compare","dashboard","circuit"];
+const D={"Breast Cancer":{n:"114 test samples",m:[["Linear SVM","c",87.72,81.58,96.53],["RBF SVM","c",89.47,83.78,95.04],["Fixed‑depth QSVM","q",89.47,84.21,96.20],["ADL‑QK","q",88.60,82.67,96.36]]},
+"Parkinson’s":{n:"39 test samples",m:[["Linear SVM","c",74.36,82.14,null],["Quantum depth 3","q",56.41,69.09,null]]},
+"Cybersecurity":{n:"Classical: 82,332 test samples · Quantum: 200‑sample subset (not like‑for‑like)",m:[["SVM","c",81.32,85.33,95.41],["Quantum prototype","q",61.0,65.49,70.91]]}};
+const MT=["Accuracy","F1‑score","ROC‑AUC"],DS=Object.keys(D);let cs=DS[0],ds=DS[0],mi=0;
+const f=v=>v==null?"n/a":v.toFixed(2)+"%";
+function seg(id,items,get,set){const e=$(id);e.innerHTML=items.map((x,i)=>`<button class="${get()==i?"on":""}" data-i="${i}">${x}</button>`).join("");e.onclick=ev=>{const i=ev.target.dataset.i;if(i!=null){set(+i)}}}
+function count(){document.querySelectorAll(".cnt").forEach(e=>{const v=+e.dataset.v,t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/900);e.textContent=(v*(1-Math.pow(1-p,3))).toFixed(2);if(p<1)requestAnimationFrame(s)})(t0)})}
+function drawCmp(){seg("#cd",DS,()=>DS.indexOf(cs),i=>{cs=DS[i];drawCmp()});const m=D[cs].m,C=m.filter(r=>r[1]=="c"),Q=m.filter(r=>r[1]=="q");
+const best=(a,i)=>{const v=a.map(r=>r[i]).filter(x=>x!=null);return v.length?Math.max(...v):null};
+let h=`<tr><th>Metric</th><th>Best classical</th><th>Best quantum</th><th>Gap</th></tr>`,d0=0;
+MT.forEach((n,k)=>{const c=best(C,k+2),q=best(Q,k+2),d=c==null||q==null?null:q-c;if(k==0)d0=d;
+h+=`<tr><td>${n}</td><td>${f(c)}</td><td>${f(q)}</td><td>${d==null?"n/a":`<span class="tbd ${d>1?"up":d<-1?"dn":"eq"}">${d>0?"+":""}${d.toFixed(2)} pts</span>`}</td></tr>`});
+$("#ct").innerHTML=h;
+$("#cv").textContent=Math.abs(d0)<=1?"Verdict: quantum is on par with classical":d0>1?"Verdict: quantum is ahead":"Verdict: quantum is behind by "+Math.abs(d0).toFixed(1)+" points";
+$("#cn").textContent=D[cs].n+". Single run: gaps under about 1 to 2 points can be noise, because one sample moves accuracy by roughly 1 point on small test sets.";
+$("#ca").innerHTML=`<tr><th>Model</th><th>Type</th><th>Acc</th><th>F1</th><th>AUC</th></tr>`+m.map(r=>`<tr><td>${r[0]}</td><td>${r[1]=="c"?"Classical":"Quantum"}</td><td>${f(r[2])}</td><td>${f(r[3])}</td><td>${f(r[4])}</td></tr>`).join("")}
+function drawD(){seg("#dm",MT,()=>mi,i=>{mi=i;drawD()});seg("#dd",DS,()=>DS.indexOf(ds),i=>{ds=DS[i];drawD()});
+$("#dt").textContent=MT[mi]+" · "+ds;
+$("#db").innerHTML=D[ds].m.map(r=>{const v=r[2+mi];return `<div class="row"><span>${r[0]}</span><div class="track"><i class="${r[1]}" data-w="${v||0}"></i></div><b>${f(v)}</b></div>`}).join("");
+setTimeout(()=>document.querySelectorAll(".track i").forEach(e=>e.style.width=e.dataset.w+"%"),30)}
+/* Phase 4 corrected model. Same math as backend main.py; used as fallback when no API is reachable */
+const FT=["Mean radius","Mean texture","Mean perimeter","Mean area"],MEAN=[14.166076923076924,19.417692307692306,92.21586813186812,659.5782417582418],SC=[3.575145842966192,4.285935362007162,24.6899414867669,360.0224032546589],LO=[6.981,9.71,43.79,143.5],HI=[28.11,39.28,188.5,2501],W0=[-1.9723911960438714,-1.5711508650133548,-1.9426946253112265,-1.9766683048186677],X=[12.2,17.39,78.18,458.4];
+function local(x){const e=x.map((v,i)=>Math.cos((v-MEAN[i])/SC[i]+W0[i]));return{probability_malignant:(1+e[0])/2,qubit_expectations:e}}
+async function pred(){let r,src;try{const a=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({features:X})});if(!a.ok)throw 0;r=await a.json();src="live API"}catch(_){r=local(X);src="in‑browser, same model math"}
+const p=r.probability_malignant,z=r.qubit_expectations;
+$("#ga").setAttribute("stroke-dasharray",(p*283)+" 283");
+$("#pl").textContent=p>=.5?"Malignant":"Benign";$("#pp").textContent="Malignant probability "+(p*100).toFixed(1)+"% · "+src;
+$("#zs").innerHTML=z.map((v,q)=>`<div class="mut">q${q} · ${v.toFixed(3)}${q?"":" (read out)"}</div><div class="zb"><i style="left:${v<0?50+v*50:50}%;width:${Math.abs(v)*50}%"></i></div>`).join("")+`<p class="mut">Only qubit 0 is read and this model has no CNOT gates, so the output depends on mean radius alone. The other three inputs do not change it.</p>`}
+function sls(){$("#sls").innerHTML=X.map((v,i)=>`<div class="sl"><div><span>${FT[i]}</span><b>${v.toFixed(1)}</b></div><input type="range" min="${LO[i]}" max="${HI[i]}" step="${(HI[i]-LO[i])/400}" value="${v}" data-i="${i}"></div>`).join("");
+document.querySelectorAll("#sls input").forEach(e=>e.oninput=()=>{X[e.dataset.i]=+e.value;e.previousElementSibling.lastChild.textContent=(+e.value).toFixed(1);pred()})}
+const setX=a=>{a.forEach((v,i)=>X[i]=v);sls();pred()};
+$("#rnd").onclick=()=>setX([17.33,21.46,114.2,932]);
+$("#rst").onclick=()=>setX([12.2,17.39,78.18,458.4]);
+/* circuit diagram */
+function drawC(){const L=+$("#dep").value;$("#dv").textContent=L;const ch=$("#chain").checked,st=ch?4:1,cw=46,x0=80,ys=[40,95,150,205],n=L*st+2,W=x0+n*cw+20;let s="",k=0;
+const dl=()=>`style="animation-delay:${(k++)*40}ms"`,X_=c=>x0+c*cw;
+ys.forEach((y,q)=>{s+=`<line class="w" x1="30" x2="${W-10}" y1="${y}" y2="${y}"/><circle class="sig" cx="30" cy="${y}" r="3.5" style="--d:${W-50}px;animation-delay:${q*.7}s"/><text x="8" y="${y+4}">q${q}</text>`});
+const box=(c,q,t,col)=>`<g class="g" ${dl()}><rect x="${X_(c)-17}" y="${ys[q]-16}" width="34" height="32" rx="9" fill="${col}"/><text x="${X_(c)}" y="${ys[q]+4}" text-anchor="middle" style="fill:#fff">${t}</text></g>`;
+ys.forEach((_,q)=>s+=box(0,q,"Ry","var(--a2)"));
+for(let l=0;l<L;l++){const b=1+l*st;ys.forEach((_,q)=>s+=box(b,q,"Ry","var(--a)"));
+for(let q=0;q<(ch?3:0);q++){const c=b+1+q,t=q+1,x=X_(c);
+s+=`<g class="g" ${dl()}><line x1="${x}" x2="${x}" y1="${ys[q]}" y2="${ys[t]}" stroke="var(--t)" stroke-width="2"/><circle cx="${x}" cy="${ys[q]}" r="5" fill="var(--t)"/><circle cx="${x}" cy="${ys[t]}" r="11" fill="var(--bg)" stroke="var(--t)" stroke-width="2"/><path d="M${x-11} ${ys[t]}H${x+11}M${x} ${ys[t]-11}V${ys[t]+11}" stroke="var(--t)" stroke-width="2"/></g>`}}
+ys.forEach((_,q)=>s+=`<g class="g" ${dl()}><rect x="${X_(n-1)-17}" y="${ys[q]-16}" width="34" height="32" rx="9" fill="none" stroke="var(--m)" stroke-width="1.5"/><text x="${X_(n-1)}" y="${ys[q]+4}" text-anchor="middle">⟨Z⟩</text></g>`);
+const e=$("#cs");e.setAttribute("viewBox",`0 0 ${W} 250`);e.setAttribute("width",W);e.style.minWidth=W+"px";e.innerHTML=s}
+$("#dep").oninput=drawC;$("#chain").onchange=drawC;
+$("#tg").onclick=()=>{const t=document.documentElement,c=t.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");t.dataset.theme=c=="dark"?"light":"dark"};
+function route(){let h=location.hash.slice(1);if(!V.includes(h))h="home";V.forEach(v=>$("#v-"+v).hidden=v!=h);
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+h));scrollTo(0,0);
+({home:count,predict:()=>{sls();pred()},compare:drawCmp,dashboard:drawD,circuit:drawC})[h]();reveal()}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.05});function reveal(){document.querySelectorAll('section:not([hidden]) .card').forEach((e,i)=>{e.classList.remove('v');e.classList.add('rv');e.style.animationDelay=Math.min(i,6)*80+'ms';io.observe(e)})}
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+(()=>{const c=$('#bg'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,N=[],m={x:-999,y:-999};const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;N=Array.from({length:Math.min(70,w*h/16000|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.8}))};addEventListener('resize',rs);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});rs();(function f(){x.clearRect(0,0,w,h);N.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;const dx=m.x-p.x,dy=m.y-p.y;if(Math.hypot(dx,dy)<170){p.x+=dx*.006;p.y+=dy*.006}x.fillStyle='rgba(6,182,212,.75)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();for(let j=i+1;j<N.length;j++){const q=N[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.strokeStyle='rgba(109,94,252,'+(1-d/130)*.4+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});if(!rm)requestAnimationFrame(f)})()})();
+(async()=>{let db;try{db=window.claude&&await claude.use('db')}catch(_){}if(!db)return;const col=db.collection('predictions'),hm=$('#hm');$('#hc').hidden=false;
+$('#sv').onclick=async()=>{const r=local(X);try{await col.add({t:Date.now(),x:X.map(v=>+v.toFixed(2)),p:+r.probability_malignant.toFixed(4)});hm.textContent='Saved.'}catch(e){hm.textContent='Your access level cannot save entries.'}};
+const to=setTimeout(()=>hm.textContent='Database not reachable yet.',10000);
+col.orderBy('t','desc').limit(8).onSnapshot(sn=>{clearTimeout(to);const t=$('#ht');t.innerHTML='<tr><th>Time</th><th>Radius</th><th>Texture</th><th>Perimeter</th><th>Area</th><th>Malignant</th></tr>';sn.docs.forEach(d=>{const v=d.data(),tr=t.insertRow();[new Date(Number(v.t)).toLocaleTimeString(),...(Array.isArray(v.x)?v.x.slice(0,4):[]).map(n=>Number(n).toFixed(2)),(Number(v.p)*100).toFixed(1)+'%'].forEach(c=>tr.insertCell().textContent=c)})},()=>{clearTimeout(to);hm.textContent='Could not load history.'})})();
+addEventListener('hashchange',route);route();
+</script></body></html>
